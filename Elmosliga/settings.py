@@ -174,17 +174,32 @@ EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD")
 DEFAULT_FROM_EMAIL = "Elmosliga <amirmybb@gmail.com>"
 
 
-CORS_ALLOW_ALL_ORIGINS = DEBUG  # Only allow all origins in development
+CORS_ALLOW_ALL_ORIGINS = False  # Never use True in production
+CORS_ALLOW_CREDENTIALS = True  # Important for auth cookies/tokens
+
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://localhost:3000",
     "http://127.0.0.1:5173",
     "http://127.0.0.1:3000",
-    'https://senamir.runflare.run',
-    'https://elmosliga.runflare.run',
-    'http://elmosliga.runflare.run',
-    'http://senamir.runflare.run'
+    "https://senamir.runflare.run",
+    "http://senamir.runflare.run",
+    "https://elmosliga.runflare.run",
+    "http://elmosliga.runflare.run",
 ]
+CORS_ALLOWED_ORIGIN_REGEXES = [
+    r"^https://.*\.runflare\.run$",
+]
+CSRF_TRUSTED_ORIGINS = [
+    "https://senamir.runflare.run",
+    "http://senamir.runflare.run",
+    "https://elmosliga.runflare.run",
+    "http://elmosliga.runflare.run",
+]
+
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+SECURE_SSL_REDIRECT = False
+
 
 # Frontend URL for redirects
 FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")
