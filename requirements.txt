@@ -1,0 +1,14 @@
+Django
+django-cors-headers
+Pillow
+python-dotenv
+djangorestframework
+djangorestframework-simplejwt
+django-mail-templated
+python-decouple
+djoser
+gunicorn
+whitenoise
+psycopg2-binary
+dj-database-url
+django-unfold
